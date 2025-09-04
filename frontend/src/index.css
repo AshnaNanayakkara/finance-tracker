@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Financial App Design System - Modern Glassmorphism Theme
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core Theme Colors */
+    --background: 220 20% 97%;
+    --foreground: 215 25% 15%;
+    
+    /* Financial Brand Colors */
+    --primary: 215 70% 25%;        /* Deep Navy - Trust & Stability */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 215 40% 35%;
+    --primary-glow: 215 70% 35%;
+    
+    --secondary: 160 40% 45%;       /* Mint Green - Growth & Money */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 160 30% 60%;
+    --secondary-glow: 160 50% 55%;
+    
+    --accent: 35 90% 55%;           /* Gold - Wealth & Success */
+    --accent-foreground: 215 25% 15%;
+    --accent-light: 35 80% 65%;
+    --accent-glow: 35 90% 65%;
+    
+    /* Status Colors */
+    --success: 160 70% 45%;         /* Green for positive values */
+    --success-foreground: 0 0% 100%;
+    --warning: 35 90% 55%;          /* Gold for warnings */
+    --warning-foreground: 215 25% 15%;
+    --destructive: 0 70% 55%;       /* Red for negative values */
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Glass & Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --glass: 220 20% 98%;
+    --glass-border: 220 30% 90%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    
+    --muted: 220 15% 94%;
+    --muted-foreground: 215 15% 45%;
+    
+    --border: 220 25% 88%;
+    --input: 220 25% 95%;
+    --ring: 215 70% 25%;
+    
+    /* Interactive Elements */
+    --hover: 220 20% 92%;
+    --pressed: 220 25% 85%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-glass: linear-gradient(135deg, hsl(var(--glass) / 0.8), hsl(var(--glass) / 0.4));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    
+    /* Shadows & Effects */
+    --shadow-glass: 0 8px 32px hsl(var(--primary) / 0.1);
+    --shadow-elevated: 0 20px 40px hsl(var(--primary) / 0.15);
+    --shadow-glow: 0 0 20px hsl(var(--primary-glow) / 0.3);
+    --shadow-success: 0 0 20px hsl(var(--success) / 0.3);
+    --shadow-warning: 0 0 20px hsl(var(--warning) / 0.3);
+    
+    /* Typography Scale */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    
+    /* Spacing Scale */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Animation Timings */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode Theme */
+    --background: 215 25% 8%;
+    --foreground: 220 15% 92%;
+    
+    /* Dark Brand Colors */
+    --primary: 215 60% 65%;
+    --primary-foreground: 215 25% 8%;
+    --primary-light: 215 50% 75%;
+    --primary-glow: 215 70% 70%;
+    
+    --secondary: 160 35% 55%;
+    --secondary-foreground: 215 25% 8%;
+    --secondary-light: 160 30% 65%;
+    --secondary-glow: 160 45% 60%;
+    
+    --accent: 35 85% 65%;
+    --accent-foreground: 215 25% 8%;
+    --accent-light: 35 75% 75%;
+    --accent-glow: 35 85% 70%;
+    
+    /* Dark Status Colors */
+    --success: 160 65% 55%;
+    --success-foreground: 215 25% 8%;
+    --warning: 35 85% 65%;
+    --warning-foreground: 215 25% 8%;
+    --destructive: 0 65% 65%;
+    --destructive-foreground: 215 25% 8%;
+    
+    /* Dark Glass & Surface */
+    --card: 215 20% 12%;
+    --card-foreground: 220 15% 92%;
+    --glass: 215 20% 10%;
+    --glass-border: 215 15% 20%;
+    
+    --popover: 215 20% 12%;
+    --popover-foreground: 220 15% 92%;
+    
+    --muted: 215 15% 15%;
+    --muted-foreground: 220 10% 65%;
+    
+    --border: 215 15% 20%;
+    --input: 215 15% 18%;
+    --ring: 215 60% 65%;
+    
+    /* Dark Interactive */
+    --hover: 215 15% 18%;
+    --pressed: 215 15% 25%;
+    
+    /* Dark Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-glass: linear-gradient(135deg, hsl(var(--glass) / 0.6), hsl(var(--glass) / 0.3));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    
+    /* Dark Shadows */
+    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 20px 40px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 20px hsl(var(--primary-glow) / 0.4);
+    --shadow-success: 0 0 20px hsl(var(--success) / 0.4);
+    --shadow-warning: 0 0 20px hsl(var(--warning) / 0.4);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: "opsz" 32;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom Components */
+@layer components {
+  /* Glassmorphism Effects */
+  .glass-card {
+    @apply bg-glass/80 backdrop-blur-xl border border-glass-border/50 rounded-xl;
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .glass-button {
+    @apply bg-glass/60 backdrop-blur-md border border-glass-border/40 rounded-lg;
+    transition: var(--transition-smooth);
+  }
+  
+  .glass-button:hover {
+    @apply bg-glass/80 border-glass-border/60;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glass);
+  }
+  
+  /* Gradient Backgrounds */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .gradient-glass {
+    background: var(--gradient-glass);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  /* Text Gradients */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .glow-success {
+    box-shadow: var(--shadow-success);
+  }
+  
+  .glow-warning {
+    box-shadow: var(--shadow-warning);
+  }
+  
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-muted/20 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/40;
+  }
+  
+  /* Interactive Animations */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+  }
+  
+  .hover-scale {
+    transition: var(--transition-fast);
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+  
+  /* Loading States */
+  .pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: var(--shadow-glow);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 40px hsl(var(--primary-glow) / 0.5);
+    }
+  }
+  
+  /* Financial Value Colors */
+  .text-positive {
+    @apply text-success;
+  }
+  
+  .text-negative {
+    @apply text-destructive;
+  }
+  
+  .text-neutral {
+    @apply text-warning;
+  }
+  
+  .bg-positive {
+    @apply bg-success;
+  }
+  
+  .bg-negative {
+    @apply bg-destructive;
+  }
+  
+  .bg-neutral {
+    @apply bg-warning;
+  }
+}
