@@ -14,6 +14,8 @@ import { Register } from "./pages/auth/Register";
 import { Dashboard } from "./pages/Dashboard";
 import { Transactions } from "./pages/Transactions";
 import { AddTransaction } from "./pages/AddTransaction";
+import { BudgetPage } from "./pages/Budget";
+import { Insights } from "./pages/Insights";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,30 +26,64 @@ const AppContent = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className={isAuthenticated ? "container mx-auto px-4 py-8" : ""}>
+      <main className="container mx-auto px-4 py-8">
         <Routes>
           {/* Public routes */}
-          <Route path="/" element={!isAuthenticated ? <Index /> : <Navigate to="/dashboard" replace />} />
-          <Route path="/login" element={!isAuthenticated ? <Login /> : <Navigate to="/dashboard" replace />} />
-          <Route path="/register" element={!isAuthenticated ? <Register /> : <Navigate to="/dashboard" replace />} />
-          
+          <Route
+            path="/"
+            element={!isAuthenticated ? <Index /> : <Navigate to="/dashboard" replace />}
+          />
+          <Route
+            path="/login"
+            element={!isAuthenticated ? <Login /> : <Navigate to="/dashboard" replace />}
+          />
+          <Route
+            path="/register"
+            element={!isAuthenticated ? <Register /> : <Navigate to="/dashboard" replace />}
+          />
+
           {/* Protected routes */}
-          <Route path="/dashboard" element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          } />
-          <Route path="/transactions" element={
-            <ProtectedRoute>
-              <Transactions />
-            </ProtectedRoute>
-          } />
-          <Route path="/transactions/add" element={
-            <ProtectedRoute>
-              <AddTransaction />
-            </ProtectedRoute>
-          } />
-          
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/transactions"
+            element={
+              <ProtectedRoute>
+                <Transactions />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/transactions/add"
+            element={
+              <ProtectedRoute>
+                <AddTransaction />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/budget"
+            element={
+              <ProtectedRoute>
+                <BudgetPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/insights"
+            element={
+              <ProtectedRoute>
+                <Insights/>
+              </ProtectedRoute>
+            }
+          />
+
           {/* Catch-all route */}
           <Route path="*" element={<NotFound />} />
         </Routes>
